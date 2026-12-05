@@ -83,3 +83,18 @@ export const resendVerificationEmail = async () => {
     );
   }
 };
+
+export const logout = async () => {
+  try {
+    const response = await api.post("/auth/logout", null, {
+      withCredentials: true,
+    });
+    return response.data;
+  } catch (error) {
+    throw (
+      error.response?.data ||
+      error.message ||
+      "An error occurred while logging out."
+    );
+  }
+};

@@ -9,7 +9,7 @@ import { ROUTES } from "@/routes/routes";
 import { useEffect, useState } from "react";
 import { IconEyeClosed, IconEyeOpen } from "@/components/icons";
 import { Logo } from "@/assets/svgs";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { login } from "@/api/auth";
 import { toast } from "sonner";
 import { AuthIllustration, ContinueWithGoogleButton } from "../components";
@@ -21,6 +21,8 @@ export const Login = () => {
   const [searchParams] = useSearchParams();
   const verified = searchParams.get("verified");
   const reason = searchParams.get("reason");
+
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!verified) return;
@@ -49,12 +51,10 @@ export const Login = () => {
   const { mutate: loginUser, isPending } = useMutation({
     mutationFn: login,
     onSuccess: (data) => {
-      console.log("Login successful:", data);
-      toast.success("Login successful!");
+      queryClient.invalidateQueries({ queryKey: ["me"] });
       navigate(ROUTES.overview);
     },
     onError: (error) => {
-      console.error("Login failed:", error);
       toast.error(error?.message || "Login failed. Please try again.");
     },
   });
