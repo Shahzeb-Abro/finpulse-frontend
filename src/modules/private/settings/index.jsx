@@ -1,4 +1,4 @@
-import { Preferences } from "./components";
+import { AccountSettings, Preferences } from "./components";
 
 export const Settings = () => {
   return (
@@ -9,6 +9,7 @@ export const Settings = () => {
 
       <div className="max-w-3xl  mx-auto mt-8 lg:mt-12 flex flex-col gap-8 w-full">
         <Preferences />
+        <AccountSettings />
       </div>
     </div>
   );

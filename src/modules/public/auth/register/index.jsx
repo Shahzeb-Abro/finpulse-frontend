@@ -9,13 +9,15 @@ import { ROUTES } from "@/routes/routes";
 import { useState } from "react";
 import { IconEyeClosed, IconEyeOpen, IconGoogle } from "@/components/icons";
 import { Logo } from "@/assets/svgs";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { register } from "@/api/auth";
 import { toast } from "sonner";
 import { AuthIllustration, ContinueWithGoogleButton } from "../components";
 
 export const Register = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
+  const queryClient = useQueryClient();
 
   const form = useForm({
     defaultValues: {
@@ -29,8 +31,7 @@ export const Register = () => {
   const { mutate: registerUser, isPending } = useMutation({
     mutationFn: register,
     onSuccess: (data) => {
-      console.log("Registration successful:", data);
-      toast.success("Registration successful!");
+      queryClient.invalidateQueries({ queryKey: ["me"] });
     },
     onError: (error) => {
       console.error("Registration failed:", error);
@@ -124,7 +125,9 @@ export const Register = () => {
                 )}
               />
             </div>
-            <Button className="w-full mt-8">Create Account</Button>
+            <Button className="w-full mt-8" isLoading={isPending}>
+              Create Account
+            </Button>
           </form>
           <div>
             <p className="text-center text-sm text-grey-500">

@@ -5,6 +5,7 @@ import { Toaster } from "./components/ui/sonner";
 import { IntlProvider } from "react-intl";
 import { CurrencyProvider } from "./context/CurrencyContext";
 import { DateFormatProvider } from "./context/DateFormatContext";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
   const queryClient = new QueryClient();
@@ -12,11 +13,13 @@ function App() {
     <>
       <QueryClientProvider client={queryClient}>
         <IntlProvider locale="en" defaultLocale="en">
-          <CurrencyProvider>
-            <DateFormatProvider>
-              <AppRouter />
-            </DateFormatProvider>
-          </CurrencyProvider>
+          <AuthProvider>
+            <CurrencyProvider>
+              <DateFormatProvider>
+                <AppRouter />
+              </DateFormatProvider>
+            </CurrencyProvider>
+          </AuthProvider>
           <ReactQueryDevtools />
           <Toaster position="top-right" richColors />
         </IntlProvider>
