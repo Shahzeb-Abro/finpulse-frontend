@@ -84,3 +84,20 @@ export const recurringBillSchema = z.object({
   dueDate: z.date({ required_error: "Please select a due date" }),
   categoryId: z.coerce.number().min(1, "Category is required"),
 });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z
+      .string()
+      .min(8, "Current password must be at least 8 characters long"),
+    newPassword: z
+      .string()
+      .min(8, "New password must be at least 8 characters long"),
+    confirmNewPassword: z
+      .string()
+      .min(8, "Confirm new password must be at least 8 characters long"),
+  })
+  .refine((data) => data.newPassword === data.confirmNewPassword, {
+    message: "New passwords do not match",
+    path: ["confirmNewPassword"],
+  });

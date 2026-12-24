@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/routes/routes";
 import { useState } from "react";
-import { IconEyeClosed, IconEyeOpen, IconGoogle } from "@/components/icons";
 import { Logo } from "@/assets/svgs";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { register } from "@/api/auth";
 import { toast } from "sonner";
 import { AuthIllustration, ContinueWithGoogleButton } from "../components";
+import { ToggleViewPassword } from "@/components/ToggleViewPassword";
 
 export const Register = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -104,21 +104,10 @@ export const Register = () => {
                       type={isPasswordVisible ? "text" : "password"}
                       placeholder="Password"
                       postComponent={
-                        <div
-                          onClick={() =>
-                            setIsPasswordVisible(!isPasswordVisible)
-                          }
-                        >
-                          {isPasswordVisible ? (
-                            <span className="text-foreground">
-                              <IconEyeClosed />
-                            </span>
-                          ) : (
-                            <span className="text-foreground">
-                              <IconEyeOpen />
-                            </span>
-                          )}
-                        </div>
+                        <ToggleViewPassword
+                          isPasswordVisible={isPasswordVisible}
+                          setIsPasswordVisible={setIsPasswordVisible}
+                        />
                       }
                     />
                   </CustomFormGroup>
