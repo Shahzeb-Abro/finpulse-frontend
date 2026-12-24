@@ -98,3 +98,18 @@ export const logout = async () => {
     );
   }
 };
+
+export const changePassword = async (data) => {
+  try {
+    const response = await api.post("/auth/change-password", data, {
+      withCredentials: true,
+    });
+    return response.data;
+  } catch (error) {
+    throw (
+      error.response?.data ||
+      error.message ||
+      "An error occurred while changing the password."
+    );
+  }
+};

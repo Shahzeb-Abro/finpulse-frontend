@@ -11,6 +11,7 @@ import { AddEditTransactionDialog } from "./addEditTransactionDialog";
 import { DeleteTransactionDialog } from "./deleteTransactionDialog";
 import { AddEditRecurringBillDialog } from "./addEditRecurringBillDialog";
 import { DeleteRecurringBillDialog } from "./deleteRecurringBillDialog";
+import { ChangePasswordDialog } from "./changePasswordDialog";
 
 export {
   AddEditBudgetDialog,
@@ -26,4 +27,5 @@ export {
   DeleteTransactionDialog,
   AddEditRecurringBillDialog,
   DeleteRecurringBillDialog,
+  ChangePasswordDialog,
 };

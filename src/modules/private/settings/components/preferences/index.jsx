@@ -45,7 +45,7 @@ export const Preferences = () => {
         <form className="flex flex-col gap-6 w-full">
           {/* Currency Settings */}
           <div className="flex items-center gap-4 justify-between">
-            <span className="text-lg font-medium">Currency</span>
+            <span className="font-medium">Currency</span>
             <CurrencyDropdown
               name="currency"
               control={form.control}
@@ -56,7 +56,7 @@ export const Preferences = () => {
 
           {/* Date Format */}
           <div className="flex items-center gap-4 justify-between">
-            <span className="text-lg font-medium">Date Format</span>
+            <span className="font-medium">Date Format</span>
             <DateFormatDropdown
               name="dateFormat"
               control={form.control}
